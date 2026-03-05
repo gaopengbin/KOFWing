@@ -1,0 +1,14 @@
+﻿&场景=KOFXII1,KOFXII2,KOFXII3,KOFXII4,KOFXII5,KOFXII6,jiong,red,HUNTINGTIMEB,lake,london,london2,clock,plane2,sea2,temple,nest,greatwall,roof,rail,ice,plane,window,moon,bridge,gg,ship,night2,night1,road1,basara,S_Krizalid,S_OZero,DreamOfClouds,S_CZero,S_OKrizalid,S_Igniz,S_Mukai&
+&Kyo=plane2&
+&Kula=ice&
+&K=london&
+&Iori=london2&
+&Ryu=bridge&
+&Moriya=sea2&
+&Orochi=DreamOfClouds&
+&Mai=gg&
+
+
+
+
+

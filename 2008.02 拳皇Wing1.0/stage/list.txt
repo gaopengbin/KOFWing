@@ -1,0 +1,14 @@
+
+&randomStage=0,1,2,3,4,5,6&
+
+&Kyo=randomStage&
+&Kula=randomStage&
+&K=randomStage&
+&Iori=randomStage&
+&Ryu=2&
+&Moriya=2&
+&Orochi=6&
+
+
+
+

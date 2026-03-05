@@ -1,0 +1,13 @@
+
+&musicNum=7&
+
+&Kyo=Kyo.mp3&
+&Iori=Iori.mp3&
+&K=K.mp3&
+&Ryu=Ryu.mp3&
+&Kula=Kula.mp3&
+&Moriya=Moriya.mp3&
+&Orochi=Orochi.mp3&
+&Mai=Mai.mp3&
+
+

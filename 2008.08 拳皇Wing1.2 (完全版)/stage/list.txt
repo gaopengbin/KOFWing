@@ -1,0 +1,13 @@
+﻿&场景=nest,greatwall,roof,rail,ice,plane,window,moon,bridge,gg&
+&Kyo=rail&
+&Kula=ice&
+&K=plane&
+&Iori=window&
+&Ryu=moon&
+&Moriya=bridge&
+&Orochi=gg&
+
+
+
+
+

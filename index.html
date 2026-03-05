@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拳皇 Wing 游戏合集</title>
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            padding: 20px;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px #000;
+        }
+        .game-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .game-item {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .game-item:hover {
+            background: rgba(255,215,0,0.2);
+            transform: scale(1.02);
+        }
+        .game-item.active {
+            background: rgba(255,215,0,0.3);
+            box-shadow: 0 0 15px #ffd700;
+        }
+        .game-name { font-size: 18px; font-weight: bold; color: #ffd700; }
+        .game-size { font-size: 12px; color: #aaa; margin-top: 5px; }
+        #player-container {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        #player-container.show { display: block; }
+        #game-player {
+            width: 800px;
+            height: 600px;
+            max-width: 100%;
+            border: 3px solid #ffd700;
+            border-radius: 10px;
+            background: #000;
+        }
+        .back-btn {
+            margin-top: 15px;
+            padding: 10px 30px;
+            font-size: 16px;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .back-btn:hover { background: #ffed4a; }
+        .loading { color: #ffd700; font-size: 20px; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 拳皇 Wing 游戏合集</h1>
+        
+        <div id="game-list" class="game-list"></div>
+        
+        <div id="player-container">
+            <div id="game-player"></div>
+            <button class="back-btn" onclick="backToList()">返回列表</button>
+        </div>
+    </div>
+
+    <script>
+        const games = [
+            { name: "拳皇 Wing 0.9", file: "2007.07 拳皇Wing0.9/kof.swf", size: "7.1 MB" },
+            { name: "拳皇 Wing 1.3", file: "2009.05 拳皇Wing1.3/KOF-Wing1.3.swf", size: "14.9 MB" },
+            { name: "拳皇 Wing 1.4", file: "2010.09 拳皇Wing1.4/kofwing1.4.swf", size: "16.3 MB" },
+            { name: "拳皇 Wing 1.5", file: "2011.01 拳皇Wing1.5/kofwing15.swf", size: "19.1 MB" },
+            { name: "拳皇 Wing 1.68", file: "2012.01 拳皇Wing1.68/KOFWing1.68.swf", size: "24.2 MB" },
+            { name: "拳皇 Wing 1.70", file: "2012.01 拳皇Wing1.70/kof1.7.swf", size: "26.9 MB" },
+            { name: "拳皇 Wing 1.8", file: "2012.07 拳皇Wing1.8/KOFWing1.8.swf", size: "31.7 MB" },
+            { name: "拳皇 Wing 1.85", file: "2013.02 拳皇Wing1.85/kofwing1.85.swf", size: "34.8 MB" },
+            { name: "拳皇 Wing 1.90", file: "2013.06 拳皇Wing1.9/The King Of Fighters Wing v1.90.swf", size: "51.5 MB" },
+            { name: "拳皇 Wing 1.91", file: "2013.06 拳皇Wing1.91/The King Of Fighters Wing v1.91.swf", size: "39.4 MB" }
+        ];
+
+        let currentPlayer = null;
+
+        function renderGameList() {
+            const listEl = document.getElementById('game-list');
+            listEl.innerHTML = games.map((game, i) => `
+                <div class="game-item" onclick="loadGame(${i})">
+                    <div class="game-name">${game.name}</div>
+                    <div class="game-size">${game.size}</div>
+                </div>
+            `).join('');
+        }
+
+        function loadGame(index) {
+            const game = games[index];
+            const container = document.getElementById('player-container');
+            const playerDiv = document.getElementById('game-player');
+            const listEl = document.getElementById('game-list');
+            
+            // 清理旧播放器
+            if (currentPlayer) {
+                currentPlayer.remove();
+            }
+            playerDiv.innerHTML = '<div class="loading">加载中...</div>';
+            
+            // 显示播放器
+            container.classList.add('show');
+            listEl.style.display = 'none';
+            
+            // 创建 Ruffle 播放器
+            const ruffle = window.RufflePlayer.newest();
+            currentPlayer = ruffle.createPlayer();
+            currentPlayer.style.width = "100%";
+            currentPlayer.style.height = "100%";
+            
+            playerDiv.innerHTML = '';
+            playerDiv.appendChild(currentPlayer);
+            currentPlayer.load(game.file);
+        }
+
+        function backToList() {
+            if (currentPlayer) {
+                currentPlayer.remove();
+                currentPlayer = null;
+            }
+            document.getElementById('player-container').classList.remove('show');
+            document.getElementById('game-list').style.display = 'grid';
+        }
+
+        renderGameList();
+    </script>
+</body>
+</html>

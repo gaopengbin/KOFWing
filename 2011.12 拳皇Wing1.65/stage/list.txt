@@ -1,0 +1,15 @@
+﻿&场景=KOFXII1,KOFXII2,KOFXII3,KOFXII4,KOFXII5,KOFXII6,jiong,HUNTINGTIMEB,lake,london,clock,plane2,sea2,temple,nest,greatwall,roof,rail,ice,plane,window,moon,bridge,gg,ship,night2,night1,road1,basara&
+&Kyo=chunjie&
+&Kula=KOFXII2&
+&K=clock&
+&Iori=night1&
+&Ryu=bridge&
+&Moriya=bridge&
+&Orochi=clock&
+&Mai=greatwall&
+&Chunli=greatwall&
+
+
+
+
+

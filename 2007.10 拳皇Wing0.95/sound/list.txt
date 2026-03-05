@@ -1,0 +1,12 @@
+&stageNum=6&
+&musicNum=6&
+
+&Kyo=ESAKA.mp3&
+&Iori=iori.mp3&
+&K=gg1.mp3&
+&Ryu=ryu.mp3&
+&Kula=gg2.mp3&
+&Moriya=samurai.mp3&
+&Orochi=orochi.mp3&
+
+
