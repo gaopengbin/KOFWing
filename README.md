@@ -4,7 +4,7 @@
 
 ## 游戏作者
 
-**拳皇 Wing** 由 **雨松** 制作，本仓库仅为搬运存档。
+**拳皇 Wing** 原作者 Bilibili 主页如下，本仓库仅为搬运存档。
 
 - 作者 Bilibili 主页：https://space.bilibili.com/3189853
 
